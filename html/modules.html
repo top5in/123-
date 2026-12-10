@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Основные модули и функции &#8212; документация Ежедневник 1.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=9ca2116e"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Структура проекта" href="structure.html" />
+    <link rel="prev" title="Функции приложения" href="features.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Основные модули и функции<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="lib-planner-ts">
+<h2>Календарные вычисления — <code class="docutils literal notranslate"><span class="pre">lib/planner.ts</span></code><a class="headerlink" href="#lib-planner-ts" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pad</span></code> добавляет ведущий ноль к числу.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dateKey</span></code> и <code class="docutils literal notranslate"><span class="pre">parseDateKey</span></code> преобразуют локальную дату в ключ <code class="docutils literal notranslate"><span class="pre">ГГГГ-ММ-ДД</span></code> и обратно.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">isPastDateTime</span></code> сравнивает дату и время с указанным моментом.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">removeTaskById</span></code> возвращает список без записи с указанным ID.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">isTaskExpired</span></code> проверяет истечение срока задачи.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">buildCalendarDays</span></code> формирует сетку календаря, включая дни соседних месяцев.</p></li>
+</ul>
+</section>
+<section id="lib-planner-domain-ts">
+<h2>Правила задач — <code class="docutils literal notranslate"><span class="pre">lib/planner-domain.ts</span></code><a class="headerlink" href="#lib-planner-domain-ts" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">validateTaskDraft</span></code> проверяет название, формат времени и то, что время не прошло.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">createTaskRecord</span></code> создаёт новую запись с начальным статусом «не выполнена».</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">upsertTask</span></code> добавляет запись или обновляет существующую, сохраняя её статус выполнения.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">toggleTaskCompletion</span></code> меняет признак выполнения и возвращает ID напоминания для отмены.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deleteTask</span></code> удаляет задачу по ID.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">moveTaskOneDayForward</span></code> переносит задачу на следующий день.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getTasksForDate</span></code> выбирает задачи на день и сортирует их по времени.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hasOpenTasksOnDate</span></code> проверяет наличие незавершённой задачи на дате.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">normalizeExpiredTasks</span></code> отмечает просроченные задачи завершёнными.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">getMonthNavigation</span></code> вычисляет новый месяц и дату выбора.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">formatMonth</span></code>, <code class="docutils literal notranslate"><span class="pre">formatSelectedDate</span></code> и <code class="docutils literal notranslate"><span class="pre">formatTaskCount</span></code> формируют подписи интерфейса.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">prepareWheelTime</span></code> проверяет и форматирует время из колесного ввода.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">saveTasks</span></code> записывает массив задач в JSON.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restoreTasks</span></code> читает задачи, проверяет сохранённые данные и нормализует просроченные записи.</p></li>
+</ul>
+</section>
+<section id="lib-planner-reminders-ts">
+<h2>Напоминания — <code class="docutils literal notranslate"><span class="pre">lib/planner-reminders.ts</span></code><a class="headerlink" href="#lib-planner-reminders-ts" title="Ссылка на этот заголовок">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">reminderDate</span></code> строит объект даты и времени напоминания.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">requestNotificationAccess</span></code> запрашивает разрешение на уведомления.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">schedulePlannerReminder</span></code> выбирает поддерживаемый механизм напоминания по платформе.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cancelPlannerReminder</span></code> отменяет системное уведомление и/или Android-будильник.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">restorePendingAndroidAlarms</span></code> восстанавливает будущие Android-будильники из локального списка.</p></li>
+</ul>
+</section>
+<section id="app-tabs-index-tsx">
+<h2>Главный экран — <code class="docutils literal notranslate"><span class="pre">app/(tabs)/index.tsx</span></code><a class="headerlink" href="#app-tabs-index-tsx" title="Ссылка на этот заголовок">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">HomeScreen</span></code> содержит экранную логику и пользовательские действия:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">persistTasks</span></code> обновляет состояние React и сохраняет список локально.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">selectDate</span></code> меняет выбранный день; <code class="docutils literal notranslate"><span class="pre">moveMonth</span></code> переключает отображаемый месяц.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openComposer</span></code> открывает форму создания или редактирования.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openTimePicker</span></code>, <code class="docutils literal notranslate"><span class="pre">applyTime</span></code> и <code class="docutils literal notranslate"><span class="pre">closeTimePicker</span></code> управляют выбором времени.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">saveTask</span></code> проверяет поля, планирует напоминание и сохраняет задачу.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">toggleTask</span></code> отмечает задачу завершённой или возвращает в незавершённое состояние.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">removeTask</span></code> запрашивает подтверждение; <code class="docutils literal notranslate"><span class="pre">deleteTask</span></code> удаляет задачу и её напоминание.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">moveTaskToTomorrow</span></code> переносит задачу и пытается назначить новое напоминание.</p></li>
+</ul>
+<p>Вспомогательные <code class="docutils literal notranslate"><span class="pre">editSelectedTask</span></code> и <code class="docutils literal notranslate"><span class="pre">deleteSelectedTask</span></code> выполняют действия над задачей, выбранной в меню. <code class="docutils literal notranslate"><span class="pre">TimeWheel</span></code> — отдельный компонент для прокрутки часов или минут.</p>
+</section>
+<section id="android">
+<h2>Нативный Android-модуль<a class="headerlink" href="#android" title="Ссылка на этот заголовок">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">plugins/task-alarm/TaskAlarmModule.kt</span></code> предоставляет JavaScript методы <code class="docutils literal notranslate"><span class="pre">canScheduleExactAlarms</span></code>, <code class="docutils literal notranslate"><span class="pre">requestExactAlarmPermission</span></code>, <code class="docutils literal notranslate"><span class="pre">schedule</span></code> и <code class="docutils literal notranslate"><span class="pre">cancel</span></code>. <code class="docutils literal notranslate"><span class="pre">TaskAlarmComponents.kt</span></code> содержит получатель сигнала, получатель кнопки остановки и foreground-сервис воспроизведения звука. Expo config plugin <code class="docutils literal notranslate"><span class="pre">plugins/with-task-alarm.js</span></code> регистрирует компоненты в Android-проекте при prebuild.</p>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Ежедневник</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Руководство</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Запуск, проверки и сборка</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Архитектура и запуск приложения</a></li>
+<li class="toctree-l1"><a class="reference internal" href="features.html">Функции приложения</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Основные модули и функции</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#lib-planner-ts">Календарные вычисления — <code class="docutils literal notranslate"><span class="pre">lib/planner.ts</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lib-planner-domain-ts">Правила задач — <code class="docutils literal notranslate"><span class="pre">lib/planner-domain.ts</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lib-planner-reminders-ts">Напоминания — <code class="docutils literal notranslate"><span class="pre">lib/planner-reminders.ts</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#app-tabs-index-tsx">Главный экран — <code class="docutils literal notranslate"><span class="pre">app/(tabs)/index.tsx</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#android">Нативный Android-модуль</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="structure.html">Структура проекта</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testing.html">Тестирование</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="features.html" title="предыдущая глава">Функции приложения</a></li>
+      <li>Next: <a href="structure.html" title="следующая глава">Структура проекта</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/modules.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
