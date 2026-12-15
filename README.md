@@ -34,4 +34,4 @@ python -m pip install -r docs/requirements.txt
 python -m sphinx -W -b html docs docs/_build/html
 ```
 
-[Открыть сайт документации](https://top5in.github.io/123/)
+[Открыть сайт документации](https://top5in.github.io/123-/)
