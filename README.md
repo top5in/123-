@@ -23,14 +23,15 @@ pnpm lint
 
 ## Документация
 
-Исходники Sphinx находятся в папке `docs/`. Собранная HTML-версия лежит в `docs/_build/html/`.
+Исходники Sphinx находятся в `docs/`. HTML-сайт собирается автоматически workflow `.github/workflows/deploy-docs.yml` при отправке изменений документации в ветку `main`.
 
+Для первой публикации загрузите workflow и папку `docs/` в GitHub. В репозитории откройте **Settings → Pages** и выберите **GitHub Actions** в качестве источника публикации. После успешного выполнения workflow сайт будет доступен по адресу ниже.
 
-Чтобы пересобрать HTML после изменения исходников документации:
+Чтобы собрать сайт локально, выполните:
 
 ```bash
 python -m pip install -r docs/requirements.txt
-python -m sphinx -b html docs docs/_build/html
+python -m sphinx -W -b html docs docs/_build/html
 ```
 
-[Открыть сайт документации](https://8765-imypdttperng85h4rvnxi-443b59ca.us5.manus.computer/)
+[Открыть сайт документации](https://top5in.github.io/123/)
