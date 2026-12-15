@@ -11,4 +11,4 @@ exclude_patterns = ["_build"]
 language = "ru"
 root_doc = "index"
 html_theme = "alabaster"
-html_static_path = ["_static"]
+html_static_path = []
