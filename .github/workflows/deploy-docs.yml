@@ -1,4 +1,4 @@
-name: Deploy Sphinx documentation
+name: Deploy generated code documentation
 
 on:
   push:
@@ -6,6 +6,13 @@ on:
       - main
     paths:
       - "docs/**"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "typedoc.json"
+      - "typedoc.tsconfig.json"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/build-docs.mjs"
       - ".github/workflows/deploy-docs.yml"
   workflow_dispatch:
 
@@ -25,16 +32,24 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install project dependencies
+        run: npm ci
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
-      - name: Install Sphinx
+      - name: Install Sphinx for the supplementary guide
         run: python -m pip install -r docs/requirements.txt
 
-      - name: Build HTML documentation
-        run: python -m sphinx -W -b html docs _site
+      - name: Build TypeDoc homepage from source comments and Sphinx guide
+        run: npm run docs:site -- _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
