@@ -11,9 +11,8 @@
     "tests"
   ],
   "entryPointStrategy": "expand",
-  "out": "docs/api",
   "tsconfig": "typedoc.tsconfig.json",
-  "name": "Справочник по коду приложения",
+  "name": "Извлечение комментариев для Sphinx",
   "readme": "none",
   "skipErrorChecking": true,
   "excludePrivate": true,

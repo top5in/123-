@@ -1,13 +1,13 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const projectRoot = process.cwd();
 const outputDirectory = resolve(process.argv[2] ?? "docs/_build/html");
-const sphinxDirectory = resolve(projectRoot, "docs/_build/sphinx-html");
+const docsDirectory = resolve(projectRoot, "docs");
 const python = process.env.SPHINX_PYTHON ?? "python";
 
-if (outputDirectory === projectRoot || outputDirectory === resolve("/")) {
+if ([projectRoot, docsDirectory, resolve("/")].includes(outputDirectory)) {
   throw new Error(`Refusing to use an unsafe documentation output directory: ${outputDirectory}`);
 }
 
@@ -23,20 +23,11 @@ function run(command, args) {
 }
 
 // TypeDoc's generated index is the public homepage; its API pages are derived from source TSDoc.
+// TypeDoc is used only to extract TSDoc data; the helper emits RST, not HTML.
 run("npm", ["run", "docs:api"]);
 
-// Keep the existing Sphinx-written project guide, but publish it separately from the generated API.
-run(python, ["-m", "sphinx", "-W", "-b", "html", "docs", sphinxDirectory]);
-
+// Sphinx is the only tool that builds the published HTML site.
 await rm(outputDirectory, { recursive: true, force: true });
-await mkdir(outputDirectory, { recursive: true });
-await cp(resolve(projectRoot, "docs/api"), outputDirectory, {
-  recursive: true,
-  force: true,
-});
-await cp(sphinxDirectory, resolve(outputDirectory, "guide"), {
-  recursive: true,
-  force: true,
-});
+run(python, ["-m", "sphinx", "-W", "-b", "html", "docs", outputDirectory]);
 
-console.log(`TSDoc-generated API homepage and Sphinx guide written to ${outputDirectory}`);
+console.log(`Sphinx site built from TSDoc comments and the project guide: ${outputDirectory}`);
