@@ -4,7 +4,18 @@ import { Text, TouchableOpacity, View } from "react-native";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 
-export function Collapsible({ children, title }: PropsWithChildren & { title: string }) {
+/** Свойства сворачиваемого блока. */
+export type CollapsibleProps = PropsWithChildren<{
+  /** Текст заголовка и кнопки переключения. */
+  title: string;
+}>;
+
+/**
+ * Отображает сворачиваемый блок с заголовком и дочерним содержимым.
+ * @param children Содержимое, отображаемое при раскрытии блока.
+ * @returns Компонент с переключаемым отображением дочернего содержимого.
+ */
+export function Collapsible({ children, title }: CollapsibleProps) {
   const [isOpen, setIsOpen] = useState(false);
   const colors = useColors();
 

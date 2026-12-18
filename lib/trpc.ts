@@ -6,6 +6,7 @@ import { getApiBaseUrl } from "@/constants/oauth";
 import * as Auth from "@/lib/_core/auth";
 
 /**
+ * Клиент tRPC для типобезопасных вызовов API.
  * tRPC React client for type-safe API calls.
  *
  * IMPORTANT (tRPC v11): The `transformer` must be inside `httpBatchLink`,
@@ -15,9 +16,11 @@ import * as Auth from "@/lib/_core/auth";
 export const trpc = createTRPCReact<AppRouter>();
 
 /**
+ * Создаёт настроенный клиент tRPC для запросов к серверу приложения.
  * Creates the tRPC client with proper configuration.
  * Call this once in your app's root layout.
- */
+
+ * @returns Результат выполнения функции. */
 export function createTRPCClient() {
   return trpc.createClient({
     links: [

@@ -195,6 +195,10 @@ function TimeWheel({
   );
 }
 
+/**
+ * Отображает календарь и список дел выбранного дня, а также позволяет управлять делами и напоминаниями.
+ * @returns Экран планировщика с календарём и интерфейсом управления делами.
+ */
 export default function HomeScreen() {
   const colors = useColors();
   const today = useMemo(() => new Date(), []);

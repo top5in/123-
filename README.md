@@ -23,7 +23,7 @@ pnpm lint
 
 ## Документация
 
-Исходники Sphinx находятся в `docs/`. HTML-сайт собирается автоматически workflow `.github/workflows/deploy-docs.yml` при отправке изменений документации в ветку `main`.
+Руководство Sphinx находится в `docs/`, а справочник API создаётся TypeDoc из TSDoc-комментариев во всех исходных файлах TypeScript и TSX проекта: экранах, компонентах, хуках, библиотеках, серверных и общих модулях, а также тестах. Workflow `.github/workflows/deploy-docs.yml` собирает и публикует сайт при изменении исходников в ветке `main`.
 
 Для первой публикации загрузите workflow и папку `docs/` в GitHub. В репозитории откройте **Settings → Pages** и выберите **GitHub Actions** в качестве источника публикации. После успешного выполнения workflow сайт будет доступен по адресу ниже.
 
@@ -31,7 +31,9 @@ pnpm lint
 
 ```bash
 python -m pip install -r docs/requirements.txt
-python -m sphinx -W -b html docs docs/_build/html
+npm run docs:site
 ```
+
+Готовый локальный сайт появится в `docs/_build/html/`.
 
 [Открыть сайт документации](https://top5in.github.io/123-/)

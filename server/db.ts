@@ -6,6 +6,14 @@ import { ENV } from "./_core/env";
 let _db: ReturnType<typeof drizzle> | null = null;
 
 // Lazily create the drizzle instance so local tooling can run without a DB.
+/**
+ * Документирует функцию `getDb`: выполняет операцию, обозначенную её именем.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `getDb` выполняет операцию, определяемую её назначением.
+ * @returns Результат выполнения функции.
+ */
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -18,6 +26,16 @@ export async function getDb() {
   return _db;
 }
 
+/**
+ * Документирует функцию `upsertUser`: выполняет операцию, обозначенную её именем.
+ * @param user Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `upsertUser` выполняет операцию, определяемую её назначением.
+ * @param user Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function upsertUser(user: InsertUser): Promise<void> {
   if (!user.openId) {
     throw new Error("User openId is required for upsert");
@@ -77,6 +95,16 @@ export async function upsertUser(user: InsertUser): Promise<void> {
   }
 }
 
+/**
+ * Документирует функцию `getUserByOpenId`: выполняет операцию, обозначенную её именем.
+ * @param openId Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `getUserByOpenId` выполняет операцию, определяемую её назначением.
+ * @param openId Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function getUserByOpenId(openId: string) {
   const db = await getDb();
   if (!db) {

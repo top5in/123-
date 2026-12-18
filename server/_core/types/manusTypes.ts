@@ -2,6 +2,9 @@
 // Auto-generated from protobuf definitions
 // Generated on: 2025-09-24T05:57:57.338Z
 
+/**
+ * Интерфейс `AuthorizeRequest` описывает структуру данных и её контракт.
+ */
 export interface AuthorizeRequest {
   redirectUri: string;
   projectId: string;
@@ -10,10 +13,16 @@ export interface AuthorizeRequest {
   scope: string;
 }
 
+/**
+ * Интерфейс `AuthorizeResponse` описывает структуру данных и её контракт.
+ */
 export interface AuthorizeResponse {
   redirectUrl: string;
 }
 
+/**
+ * Интерфейс `ExchangeTokenRequest` описывает структуру данных и её контракт.
+ */
 export interface ExchangeTokenRequest {
   grantType: string;
   code: string;
@@ -23,6 +32,9 @@ export interface ExchangeTokenRequest {
   redirectUri: string;
 }
 
+/**
+ * Интерфейс `ExchangeTokenResponse` описывает структуру данных и её контракт.
+ */
 export interface ExchangeTokenResponse {
   accessToken: string;
   tokenType: string;
@@ -32,10 +44,16 @@ export interface ExchangeTokenResponse {
   idToken: string;
 }
 
+/**
+ * Интерфейс `GetUserInfoRequest` описывает структуру данных и её контракт.
+ */
 export interface GetUserInfoRequest {
   accessToken: string;
 }
 
+/**
+ * Интерфейс `GetUserInfoResponse` описывает структуру данных и её контракт.
+ */
 export interface GetUserInfoResponse {
   openId: string;
   projectId: string;
@@ -45,20 +63,32 @@ export interface GetUserInfoResponse {
   loginMethod?: string | null;
 }
 
+/**
+ * Интерфейс `CanAccessRequest` описывает структуру данных и её контракт.
+ */
 export interface CanAccessRequest {
   openId: string;
   projectId: string;
 }
 
+/**
+ * Интерфейс `CanAccessResponse` описывает структуру данных и её контракт.
+ */
 export interface CanAccessResponse {
   canAccess: boolean;
 }
 
+/**
+ * Интерфейс `GetUserInfoWithJwtRequest` описывает структуру данных и её контракт.
+ */
 export interface GetUserInfoWithJwtRequest {
   jwtToken: string;
   projectId: string;
 }
 
+/**
+ * Интерфейс `GetUserInfoWithJwtResponse` описывает структуру данных и её контракт.
+ */
 export interface GetUserInfoWithJwtResponse {
   openId: string;
   projectId: string;

@@ -1,6 +1,21 @@
 import type { Express } from "express";
 import { ENV } from "./env";
 
+/**
+ * Регистрирует на Express прокси-маршрут для получения файлов из серверного хранилища.
+ * Запрос перенаправляется на временный подписанный URL; ключ файла берётся из пути.
+ * @param app Экземпляр Express, в котором нужно зарегистрировать маршрут.
+ */
+/**
+ * Документирует функцию `registerStorageProxy`: выполняет операцию, обозначенную её именем.
+ * @param app Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `registerStorageProxy` выполняет операцию, определяемую её назначением.
+ * @param app Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export function registerStorageProxy(app: Express) {
   app.get("/manus-storage/*", async (req, res) => {
     const key = (req.params as Record<string, string>)[0];

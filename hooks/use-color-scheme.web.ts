@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useColorScheme as useRNColorScheme } from "react-native";
 
 /**
- * To support static rendering, this value needs to be re-calculated on the client side for web
+ * Возвращает цветовую схему React Native с безопасным значением при статическом рендеринге.
+ * До гидратации на клиенте возвращает светлую схему.
+ * @returns Текущая цветовая схема либо `light` до завершения гидратации.
  */
 export function useColorScheme() {
   const [hasHydrated, setHasHydrated] = useState(false);

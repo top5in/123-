@@ -3,10 +3,16 @@ import * as Auth from "@/lib/_core/auth";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Platform } from "react-native";
 
-type UseAuthOptions = {
+/** Параметры поведения хука аутентификации. */
+export type UseAuthOptions = {
   autoFetch?: boolean;
 };
 
+/**
+ * Предоставляет состояние аутентификации и действия для загрузки пользователя и выхода.
+ * @param options Настройки хука; `autoFetch` включает автоматическую загрузку пользователя (по умолчанию `true`).
+ * @returns Объект с пользователем, состояниями загрузки и ошибки, признаком аутентификации и методами обновления и выхода.
+ */
 export function useAuth(options?: UseAuthOptions) {
   const { autoFetch = true } = options ?? {};
   const [user, setUser] = useState<Auth.User | null>(null);

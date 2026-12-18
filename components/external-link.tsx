@@ -2,9 +2,15 @@ import { Href, Link } from "expo-router";
 import { openBrowserAsync, WebBrowserPresentationStyle } from "expo-web-browser";
 import { type ComponentProps } from "react";
 
-type Props = Omit<ComponentProps<typeof Link>, "href"> & { href: Href & string };
+/** Свойства ссылки, открывающей внешний адрес во встроенном браузере. */
+export type ExternalLinkProps = Omit<ComponentProps<typeof Link>, "href"> & { href: Href & string };
 
-export function ExternalLink({ href, ...rest }: Props) {
+/**
+ * Отображает ссылку, открывающую внешний адрес во встроенном браузере на нативных платформах.
+ * @param href Адрес перехода.
+ * @returns Компонент ссылки с поведением для внешнего перехода.
+ */
+export function ExternalLink({ href, ...rest }: ExternalLinkProps) {
   return (
     <Link
       target="_blank"

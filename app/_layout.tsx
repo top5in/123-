@@ -22,10 +22,15 @@ import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/_core/manus-run
 const DEFAULT_WEB_INSETS: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 const DEFAULT_WEB_FRAME: Rect = { x: 0, y: 0, width: 0, height: 0 };
 
+/** Настройки маршрутизации Expo Router, задающие начальный сегмент навигации приложения. */
 export const unstable_settings = {
   anchor: "(tabs)",
 };
 
+/**
+ * Собирает корневой макет приложения, провайдеры состояния, темы и безопасных отступов.
+ * @returns Корневое дерево провайдеров и навигации приложения.
+ */
 export default function RootLayout() {
   const initialInsets = initialWindowMetrics?.insets ?? DEFAULT_WEB_INSETS;
   const initialFrame = initialWindowMetrics?.frame ?? DEFAULT_WEB_FRAME;

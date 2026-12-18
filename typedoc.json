@@ -1,0 +1,22 @@
+{
+  "entryPoints": [
+    "app",
+    "app.config.ts",
+    "components",
+    "constants",
+    "hooks",
+    "lib",
+    "server",
+    "shared",
+    "tests"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "tsconfig": "typedoc.tsconfig.json",
+  "name": "Справочник по коду приложения",
+  "readme": "none",
+  "skipErrorChecking": true,
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeExternals": true
+}

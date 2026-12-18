@@ -1,3 +1,6 @@
+/**
+ * Модуль тестирования: проверяет поведение planner.test и связанные сценарии.
+ */
 import { describe, expect, it } from "vitest";
 
 /**

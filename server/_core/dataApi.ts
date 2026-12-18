@@ -6,6 +6,9 @@
  */
 import { ENV } from "./env";
 
+/**
+ * Тип `DataApiCallOptions` задаёт форму и ограничения соответствующих данных.
+ */
 export type DataApiCallOptions = {
   query?: Record<string, unknown>;
   body?: Record<string, unknown>;
@@ -13,6 +16,18 @@ export type DataApiCallOptions = {
   formData?: Record<string, unknown>;
 };
 
+/**
+ * Документирует функцию `callDataApi`: выполняет операцию, обозначенную её именем.
+ * @param apiId Параметр функции.
+ * @param options Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `callDataApi` выполняет операцию, определяемую её назначением.
+ * @param apiId Входное значение функции.
+ * @param options Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function callDataApi(
   apiId: string,
   options: DataApiCallOptions = {},

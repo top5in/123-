@@ -7,6 +7,10 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+/**
+ * Обрабатывает возврат OAuth, сохраняет токен и данные пользователя и переводит пользователя на главный экран.
+ * @returns Экран состояния обработки аутентификации.
+ */
 export default function OAuthCallback() {
   const router = useRouter();
   const params = useLocalSearchParams<{

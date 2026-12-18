@@ -1,3 +1,6 @@
+/**
+ * Модуль тестирования: проверяет поведение planner domain.test и связанные сценарии.
+ */
 import { describe, expect, it, vi } from "vitest";
 import {
   createTaskRecord,

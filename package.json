@@ -11,6 +11,8 @@
     "start": "NODE_ENV=production node dist/index.js",
     "check": "tsc --noEmit",
     "lint": "expo lint",
+    "docs:api": "npx --yes typedoc@0.28.14 --options typedoc.json",
+    "docs:site": "node scripts/build-docs.mjs",
     "format": "prettier --write .",
     "test": "vitest run",
     "db:push": "drizzle-kit generate && drizzle-kit migrate",

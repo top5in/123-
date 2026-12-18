@@ -1,10 +1,13 @@
 import { isPastDateTime, parseDateKey } from "./planner";
 import type { PlannerTask, TaskStorage } from "./planner-domain";
 
+/** Платформа, для которой планируются или отменяются напоминания. */
 export type PlannerPlatform = "android" | "ios" | "web" | "other";
 
-type PermissionResult = { status: string };
+/** Результат проверки или запроса разрешения на уведомления. */
+export type PermissionResult = { status: string };
 
+/** Набор платформенных операций для разрешений, локальных уведомлений и точных будильников. */
 export type ReminderServices = {
   getNotificationPermission(): Promise<PermissionResult>;
   requestNotificationPermission(): Promise<PermissionResult>;
@@ -18,6 +21,7 @@ export type ReminderServices = {
   onExactAlarmPermissionRequired?(): void;
 };
 
+/** Возвращает дату и время напоминания задачи на основе её даты и времени. */
 export function reminderDate(task: PlannerTask): Date {
   const [hour, minute] = task.time.split(":").map(Number);
   const target = parseDateKey(task.date);
@@ -25,6 +29,7 @@ export function reminderDate(task: PlannerTask): Date {
   return target;
 }
 
+/** Проверяет разрешение на уведомления и при необходимости запрашивает его. */
 export async function requestNotificationAccess(services: ReminderServices): Promise<boolean> {
   const current = await services.getNotificationPermission();
   if (current.status === "granted") return true;
@@ -32,6 +37,8 @@ export async function requestNotificationAccess(services: ReminderServices): Pro
   return requested.status === "granted";
 }
 
+/** Отменяет напоминание средствами, соответствующими платформе.
+ * @param id Значение параметра `id`. */
 export async function cancelPlannerReminder(
   id: string,
   platform: PlannerPlatform,
@@ -45,6 +52,8 @@ export async function cancelPlannerReminder(
   }
 }
 
+/** Планирует будущее напоминание; возвращает его идентификатор либо `undefined`, если планирование невозможно.
+ * @param task Значение параметра `task`. */
 export async function schedulePlannerReminder(
   task: PlannerTask,
   platform: PlannerPlatform,
@@ -80,6 +89,11 @@ export async function schedulePlannerReminder(
   }
 }
 
+/** Восстанавливает пропущенные точные будильники Android из сохранённых задач и сохраняет обновлённый список.
+ * @param platform Значение параметра `platform`.
+ * @param key Значение параметра `key`.
+ * @param services Значение параметра `services`.
+ * @returns Результат выполнения функции. */
 export async function restorePendingAndroidAlarms(
   platform: PlannerPlatform,
   key: string,

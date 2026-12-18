@@ -7,6 +7,12 @@ type ApiResponse<T> = {
   error?: string;
 };
 
+/**
+ * Выполняет HTTP-запрос к API с учётом платформенной авторизации и разбирает ответ.
+ * @param endpoint Путь конечной точки API.
+ * @param options Параметры запроса Fetch.
+ * @returns Ответ, преобразованный к указанному типу.
+ */
 export async function apiCall<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -91,6 +97,12 @@ export async function apiCall<T>(endpoint: string, options: RequestInit = {}): P
 
 // OAuth callback handler - exchange code for session token
 // Calls /api/oauth/mobile endpoint which returns JSON with app_session_id and user
+/**
+ * Обменивает код OAuth и параметр состояния на токен сессии и сведения о пользователе.
+ * @param code Код авторизации OAuth.
+ * @param state Параметр состояния OAuth.
+ * @returns Токен сессии и сведения о пользователе.
+ */
 export async function exchangeOAuthCode(
   code: string,
   state: string,
@@ -117,6 +129,10 @@ export async function exchangeOAuthCode(
 }
 
 // Logout
+/**
+ * Завершает текущую пользовательскую сессию на сервере.
+ * @returns Promise, завершающийся после запроса выхода.
+ */
 export async function logout(): Promise<void> {
   await apiCall<void>("/api/auth/logout", {
     method: "POST",
@@ -124,6 +140,10 @@ export async function logout(): Promise<void> {
 }
 
 // Get current authenticated user (web uses cookie-based auth)
+/**
+ * Получает сведения о текущем аутентифицированном пользователе.
+ * @returns Данные пользователя или `null`, если получить их не удалось.
+ */
 export async function getMe(): Promise<{
   id: number;
   openId: string;
@@ -143,6 +163,11 @@ export async function getMe(): Promise<{
 
 // Establish session cookie on the backend (3000-xxx domain)
 // Called after receiving token via postMessage to get a proper Set-Cookie from the backend
+/**
+ * Создаёт серверную cookie сессии на основе переданного токена.
+ * @param token Токен авторизации.
+ * @returns `true`, если сервер принял запрос и установил сессию.
+ */
 export async function establishSession(token: string): Promise<boolean> {
   try {
     console.log("[API] establishSession: setting cookie on backend...");

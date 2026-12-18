@@ -18,6 +18,9 @@ import type {
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.length > 0;
 
+/**
+ * Тип `SessionPayload` задаёт форму и ограничения соответствующих данных.
+ */
 export type SessionPayload = {
   openId: string;
   appId: string;
@@ -71,10 +74,12 @@ const createOAuthHttpClient = (): AxiosInstance =>
     timeout: AXIOS_TIMEOUT_MS,
   });
 
-class SDKServer {
+/** Сервис серверной OAuth-аутентификации и проверки пользовательских сессий. */
+export class SDKServer {
   private readonly client: AxiosInstance;
   private readonly oauthService: OAuthService;
 
+  /** Создаёт SDK с HTTP-клиентом OAuth или переданным клиентом для тестирования. */
   constructor(client: AxiosInstance = createOAuthHttpClient()) {
     this.client = client;
     this.oauthService = new OAuthService(this.client);
@@ -97,19 +102,18 @@ class SDKServer {
     return first ? first.toLowerCase() : null;
   }
 
-  /**
-   * Exchange OAuth authorization code for access token
-   * @example
-   * const tokenResponse = await sdk.exchangeCodeForToken(code, state);
+  /** Обменивает OAuth-код авторизации на токен доступа.
+   * @param code Код авторизации, полученный от OAuth-провайдера.
+   * @param state Закодированный адрес возврата, переданный при входе.
+   * @returns Ответ OAuth с токеном и данными сессии.
    */
   async exchangeCodeForToken(code: string, state: string): Promise<ExchangeTokenResponse> {
     return this.oauthService.getTokenByCode(code, state);
   }
 
-  /**
-   * Get user information using access token
-   * @example
-   * const userInfo = await sdk.getUserInfo(tokenResponse.accessToken);
+  /** Загружает сведения о пользователе по токену доступа.
+   * @param accessToken Токен доступа OAuth.
+   * @returns Профиль пользователя и способ входа.
    */
   async getUserInfo(accessToken: string): Promise<GetUserInfoResponse> {
     const data = await this.oauthService.getUserInfoByToken({
@@ -140,10 +144,10 @@ class SDKServer {
     return new TextEncoder().encode(secret);
   }
 
-  /**
-   * Create a session token for a Manus user openId
-   * @example
-   * const sessionToken = await sdk.createSessionToken(userInfo.openId);
+  /** Создаёт подписанный токен пользовательской сессии.
+   * @param openId Идентификатор пользователя в системе OAuth.
+   * @param options Необязательные срок действия токена и имя пользователя.
+   * @returns Подписанный JWT-токен сессии.
    */
   async createSessionToken(
     openId: string,
@@ -159,6 +163,11 @@ class SDKServer {
     );
   }
 
+  /** Подписывает переданные данные сессии секретом приложения.
+   * @param payload Идентификатор пользователя, приложения и имя.
+   * @param options Необязательный срок действия токена в миллисекундах.
+   * @returns Подписанный JWT-токен.
+   */
   async signSession(
     payload: SessionPayload,
     options: { expiresInMs?: number } = {},
@@ -178,6 +187,10 @@ class SDKServer {
       .sign(secretKey);
   }
 
+  /** Проверяет подпись и обязательные поля токена пользовательской сессии.
+   * @param cookieValue Значение токена из cookie или заголовка авторизации.
+   * @returns Данные сессии либо `null`, если токен недействителен.
+   */
   async verifySession(
     cookieValue: string | undefined | null,
   ): Promise<{ openId: string; appId: string; name: string } | null> {
@@ -209,6 +222,10 @@ class SDKServer {
     }
   }
 
+  /** Запрашивает сведения о пользователе с помощью JWT приложения.
+   * @param jwtToken JWT-токен, выданный OAuth-сервисом.
+   * @returns Сведения о пользователе и доступных способах входа.
+   */
   async getUserInfoWithJwt(jwtToken: string): Promise<GetUserInfoWithJwtResponse> {
     const payload: GetUserInfoWithJwtRequest = {
       jwtToken,
@@ -231,6 +248,11 @@ class SDKServer {
     } as GetUserInfoWithJwtResponse;
   }
 
+  /** Проверяет сессию HTTP-запроса и возвращает пользователя приложения.
+   * @param req Входящий Express-запрос с cookie или Bearer-токеном.
+   * @returns Аутентифицированный пользователь.
+   * @throws Ошибку доступа при отсутствующей или недействительной сессии.
+   */
   async authenticateRequest(req: Request): Promise<AuthenticatedUser> {
     // Regular authentication flow
     const authHeader = req.headers.authorization || req.headers.Authorization;
@@ -293,7 +315,7 @@ class SDKServer {
 
 const CRON_OPEN_ID_PREFIX = "cron_";
 
-/** Result of `sdk.authenticateRequest`. Cron callbacks set `isCron=true` and `taskUid`; see `/home/ubuntu/skills/webdev-periodic-updates/SKILL.md`. */
+/** Аутентифицированный пользователь с необязательными данными фоновой задачи. */
 export type AuthenticatedUser = User & {
   taskUid?: string;
   isCron?: boolean;
@@ -316,4 +338,5 @@ function buildCronUser(userInfo: GetUserInfoWithJwtResponse): AuthenticatedUser 
   } as AuthenticatedUser;
 }
 
+/** Экземпляр SDK для серверных операций OAuth и проверки пользовательских сессий. */
 export const sdk = new SDKServer();

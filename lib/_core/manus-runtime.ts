@@ -1,4 +1,5 @@
 /**
+ * Среда взаимодействия Expo-приложения с родительским контейнером `next-agent-webapp`.
  * Manus Runtime - Communication layer between Expo web app and parent container (next-agent-webapp)
  *
  * Simplified flow:
@@ -21,7 +22,8 @@ const log = (msg: string) => {
 
 type MessageType = "appDevServerReady";
 type SafeAreaInsets = { top: number; right: number; bottom: number; left: number };
-type SafeAreaCallback = (metrics: Metrics) => void;
+/** Обработчик метрик безопасной области, полученных от родительского контейнера. */
+export type SafeAreaCallback = (metrics: Metrics) => void;
 
 interface SpacePreviewerMessage {
   type: "SpacePreviewerChannel";
@@ -89,8 +91,10 @@ function handleMessage(event: MessageEvent<unknown>): void {
 }
 
 /**
+ * Подписывает обработчик на обновления безопасных отступов от родительского контейнера.
  * Subscribe to safe area updates from the parent container.
- */
+
+ * @param callback Значение параметра `callback`. */
 export function subscribeSafeAreaInsets(callback: SafeAreaCallback): () => void {
   safeAreaCallback = callback;
   return () => {
@@ -101,6 +105,7 @@ export function subscribeSafeAreaInsets(callback: SafeAreaCallback): () => void 
 }
 
 /**
+ * Инициализирует среду Manus и сообщает родительскому контейнеру о готовности приложения.
  * Initialize Manus Runtime - just notifies parent that app is ready
  */
 export function initManusRuntime(): void {
@@ -114,8 +119,10 @@ export function initManusRuntime(): void {
 }
 
 /**
+ * Проверяет, запущено ли приложение во фрейме предварительного просмотра.
  * Check if running inside preview iframe
- */
+
+ * @returns Результат выполнения функции. */
 export function isRunningInPreviewIframe(): boolean {
   return isWeb() && isInIframe();
 }

@@ -1,5 +1,9 @@
 import Animated from "react-native-reanimated";
 
+/**
+ * Показывает анимированное приветствие рукой.
+ * @returns Анимированный текстовый элемент с символом приветствия.
+ */
 export function HelloWave() {
   return (
     <Animated.Text

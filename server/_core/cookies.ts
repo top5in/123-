@@ -44,6 +44,16 @@ function getParentDomain(hostname: string): string | undefined {
   return "." + parts.slice(-2).join(".");
 }
 
+/**
+ * Документирует функцию `getSessionCookieOptions`: выполняет операцию, обозначенную её именем.
+ * @param req Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `getSessionCookieOptions` выполняет операцию, определяемую её назначением.
+ * @param req Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export function getSessionCookieOptions(
   req: Request,
 ): Pick<CookieOptions, "domain" | "httpOnly" | "path" | "sameSite" | "secure"> {

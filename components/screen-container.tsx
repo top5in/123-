@@ -3,40 +3,29 @@ import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
 import { cn } from "@/lib/utils";
 
+/** Свойства контейнера экрана с поддержкой безопасных областей. */
 export interface ScreenContainerProps extends ViewProps {
   /**
-   * SafeArea edges to apply. Defaults to ["top", "left", "right"].
-   * Bottom is typically handled by Tab Bar.
+   * Границы безопасной области; по умолчанию `top`, `left`, `right`. Нижняя граница обычно обрабатывается панелью вкладок.
    */
   edges?: Edge[];
   /**
-   * Tailwind className for the content area.
+   * Классы NativeWind/Tailwind для области содержимого.
    */
   className?: string;
   /**
-   * Additional className for the outer container (background layer).
+   * Дополнительные классы внешнего контейнера (слоя фона).
    */
   containerClassName?: string;
   /**
-   * Additional className for the SafeAreaView (content layer).
+   * Дополнительные классы `SafeAreaView` (слоя содержимого).
    */
   safeAreaClassName?: string;
 }
 
 /**
- * A container component that properly handles SafeArea and background colors.
- *
- * The outer View extends to full screen (including status bar area) with the background color,
- * while the inner SafeAreaView ensures content is within safe bounds.
- *
- * Usage:
- * ```tsx
- * <ScreenContainer className="p-4">
- *   <Text className="text-2xl font-bold text-foreground">
- *     Welcome
- *   </Text>
- * </ScreenContainer>
- * ```
+ * Контейнер экрана, который заполняет фон и размещает содержимое в безопасной области.
+ * @returns Контейнер с фоновым слоем и областью безопасного содержимого.
  */
 export function ScreenContainer({
   children,

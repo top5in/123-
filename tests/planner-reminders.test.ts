@@ -1,3 +1,6 @@
+/**
+ * Модуль тестирования: проверяет поведение planner reminders.test и связанные сценарии.
+ */
 import { describe, expect, it, vi } from "vitest";
 import {
   cancelPlannerReminder,

@@ -17,17 +17,22 @@ const env = {
   deepLinkScheme: schemeFromBundleId,
 };
 
+/** Базовый URL портала авторизации OAuth. */
 export const OAUTH_PORTAL_URL = env.portal;
+/** URL сервера авторизации OAuth. */
 export const OAUTH_SERVER_URL = env.server;
+/** Идентификатор приложения в системе авторизации. */
 export const APP_ID = env.appId;
+/** Открытый идентификатор владельца приложения. */
 export const OWNER_OPEN_ID = env.ownerId;
+/** Имя владельца приложения. */
 export const OWNER_NAME = env.ownerName;
+/** Настроенный базовый URL API приложения. */
 export const API_BASE_URL = env.apiBaseUrl;
 
 /**
- * Get the API base URL, deriving from current hostname if not set.
- * Metro runs on 8081, API server runs on 3000.
- * URL pattern: https://PORT-sandboxid.region.domain
+ * Возвращает базовый URL API из настройки или определяет его по адресу текущего веб-хоста.
+ * @returns Базовый URL API без завершающего слеша либо пустая строка, если адрес неизвестен.
  */
 export function getApiBaseUrl(): string {
   // If API_BASE_URL is set, use it
@@ -49,7 +54,9 @@ export function getApiBaseUrl(): string {
   return "";
 }
 
+/** Ключ хранения токена сессии. */
 export const SESSION_TOKEN_KEY = "app_session_token";
+/** Ключ хранения сведений о пользователе. */
 export const USER_INFO_KEY = "manus-runtime-user-info";
 
 const encodeState = (value: string) => {
@@ -64,9 +71,8 @@ const encodeState = (value: string) => {
 };
 
 /**
- * Get the redirect URI for OAuth callback.
- * - Web: uses API server callback endpoint
- * - Native: uses deep link scheme
+ * Формирует URI возврата после завершения OAuth-авторизации.
+ * @returns URL обработчика веб-обратного вызова или deep link для нативного приложения.
  */
 export const getRedirectUri = () => {
   if (ReactNative.Platform.OS === "web") {
@@ -78,6 +84,10 @@ export const getRedirectUri = () => {
   }
 };
 
+/**
+ * Формирует URL портала для начала входа через OAuth.
+ * @returns URL входа с идентификатором приложения, URI возврата и параметром состояния.
+ */
 export const getLoginUrl = () => {
   const redirectUri = getRedirectUri();
   const state = encodeState(redirectUri);
@@ -92,14 +102,8 @@ export const getLoginUrl = () => {
 };
 
 /**
- * Start OAuth login flow.
- *
- * On native platforms (iOS/Android), open the system browser directly so
- * the OAuth callback returns via deep link to the app.
- *
- * On web, this simply redirects to the login URL.
- *
- * @returns Always null, the callback is handled via deep link.
+ * Запускает вход OAuth: перенаправляет веб-страницу или открывает системный браузер на устройстве.
+ * @returns Всегда `null`; результат авторизации обрабатывается через обратный вызов или deep link.
  */
 export async function startOAuthLogin(): Promise<string | null> {
   const loginUrl = getLoginUrl();

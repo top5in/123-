@@ -1,12 +1,21 @@
 import { ENV } from "./env";
 
+/**
+ * Тип `Role` задаёт форму и ограничения соответствующих данных.
+ */
 export type Role = "system" | "user" | "assistant" | "tool" | "function";
 
+/**
+ * Тип `TextContent` задаёт форму и ограничения соответствующих данных.
+ */
 export type TextContent = {
   type: "text";
   text: string;
 };
 
+/**
+ * Тип `ImageContent` задаёт форму и ограничения соответствующих данных.
+ */
 export type ImageContent = {
   type: "image_url";
   image_url: {
@@ -15,6 +24,9 @@ export type ImageContent = {
   };
 };
 
+/**
+ * Тип `FileContent` задаёт форму и ограничения соответствующих данных.
+ */
 export type FileContent = {
   type: "file_url";
   file_url: {
@@ -23,8 +35,14 @@ export type FileContent = {
   };
 };
 
+/**
+ * Тип `MessageContent` задаёт форму и ограничения соответствующих данных.
+ */
 export type MessageContent = string | TextContent | ImageContent | FileContent;
 
+/**
+ * Тип `Message` задаёт форму и ограничения соответствующих данных.
+ */
 export type Message = {
   role: Role;
   content: MessageContent | MessageContent[];
@@ -32,6 +50,9 @@ export type Message = {
   tool_call_id?: string;
 };
 
+/**
+ * Тип `Tool` задаёт форму и ограничения соответствующих данных.
+ */
 export type Tool = {
   type: "function";
   function: {
@@ -41,8 +62,17 @@ export type Tool = {
   };
 };
 
+/**
+ * Тип `ToolChoicePrimitive` задаёт форму и ограничения соответствующих данных.
+ */
 export type ToolChoicePrimitive = "none" | "auto" | "required";
+/**
+ * Тип `ToolChoiceByName` задаёт форму и ограничения соответствующих данных.
+ */
 export type ToolChoiceByName = { name: string };
+/**
+ * Тип `ToolChoiceExplicit` задаёт форму и ограничения соответствующих данных.
+ */
 export type ToolChoiceExplicit = {
   type: "function";
   function: {
@@ -50,8 +80,14 @@ export type ToolChoiceExplicit = {
   };
 };
 
+/**
+ * Тип `ToolChoice` задаёт форму и ограничения соответствующих данных.
+ */
 export type ToolChoice = ToolChoicePrimitive | ToolChoiceByName | ToolChoiceExplicit;
 
+/**
+ * Тип `InvokeParams` задаёт форму и ограничения соответствующих данных.
+ */
 export type InvokeParams = {
   messages: Message[];
   tools?: Tool[];
@@ -68,6 +104,9 @@ export type InvokeParams = {
   reasoning?: Record<string, unknown>;
 };
 
+/**
+ * Тип `ToolCall` задаёт форму и ограничения соответствующих данных.
+ */
 export type ToolCall = {
   id: string;
   type: "function";
@@ -77,6 +116,9 @@ export type ToolCall = {
   };
 };
 
+/**
+ * Тип `InvokeResult` задаёт форму и ограничения соответствующих данных.
+ */
 export type InvokeResult = {
   id: string;
   created: number;
@@ -97,14 +139,23 @@ export type InvokeResult = {
   };
 };
 
+/**
+ * Тип `JsonSchema` задаёт форму и ограничения соответствующих данных.
+ */
 export type JsonSchema = {
   name: string;
   schema: Record<string, unknown>;
   strict?: boolean;
 };
 
+/**
+ * Тип `OutputSchema` задаёт форму и ограничения соответствующих данных.
+ */
 export type OutputSchema = JsonSchema;
 
+/**
+ * Тип `ResponseFormat` задаёт форму и ограничения соответствующих данных.
+ */
 export type ResponseFormat =
   | { type: "text" }
   | { type: "json_object" }
@@ -317,6 +368,16 @@ const fetchWithBackoff = async (url: string, init: FetchInit): Promise<Response>
     : new Error("LLM request failed after exhausting retries");
 };
 
+/**
+ * Документирует функцию `invokeLLM`: выполняет операцию, обозначенную её именем.
+ * @param params Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `invokeLLM` выполняет операцию, определяемую её назначением.
+ * @param params Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   assertApiKey();
 
@@ -393,6 +454,9 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
   return (await response.json()) as InvokeResult;
 }
 
+/**
+ * Тип `ModelInfo` задаёт форму и ограничения соответствующих данных.
+ */
 export type ModelInfo = {
   id: string;
   object: string;
@@ -400,11 +464,22 @@ export type ModelInfo = {
   owned_by: string;
 };
 
+/**
+ * Тип `ModelsResponse` задаёт форму и ограничения соответствующих данных.
+ */
 export type ModelsResponse = {
   object: string;
   data: ModelInfo[];
 };
 
+/**
+ * Документирует функцию `listLLMModels`: выполняет операцию, обозначенную её именем.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `listLLMModels` выполняет операцию, определяемую её назначением.
+ * @returns Результат выполнения функции.
+ */
 export async function listLLMModels(): Promise<ModelsResponse> {
   assertApiKey();
 

@@ -1,3 +1,4 @@
+# Сжимает PNG-иконку: уменьшает размер, ограничивает палитру и сохраняет файл на месте.
 from pathlib import Path
 from PIL import Image
 

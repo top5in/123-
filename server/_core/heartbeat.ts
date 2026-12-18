@@ -1,6 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { ENV } from "./env";
 
+/**
+ * Тип `HeartbeatJob` задаёт форму и ограничения соответствующих данных.
+ */
 export type HeartbeatJob = {
   name: string;
   /**
@@ -21,10 +24,16 @@ export type HeartbeatJob = {
  * `enable`: true = resume, false = pause; omit = unchanged.
  * `name` is the (project, owner)-scope key and cannot be changed.
  */
+/**
+ * Тип `HeartbeatJobUpdate` задаёт форму и ограничения соответствующих данных.
+ */
 export type HeartbeatJobUpdate = Partial<Omit<HeartbeatJob, "name">> & {
   enable?: boolean;
 };
 
+/**
+ * Тип `HeartbeatJobInfo` задаёт форму и ограничения соответствующих данных.
+ */
 export type HeartbeatJobInfo = {
   taskUid: string;
   name: string;
@@ -137,6 +146,18 @@ const validateCallbackPath = (path: string): void => {
  * Create a new HTTP cron job. Returns the assigned `taskUid` to persist on
  * your business row so callbacks can dereference it.
  */
+/**
+ * Документирует функцию `createHeartbeatJob`: выполняет операцию, обозначенную её именем.
+ * @param job Параметр функции.
+ * @param userSession Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `createHeartbeatJob` выполняет операцию, определяемую её назначением.
+ * @param job Входное значение функции.
+ * @param userSession Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function createHeartbeatJob(
   job: HeartbeatJob,
   userSession: string
@@ -159,6 +180,20 @@ export async function createHeartbeatJob(
 /**
  * Update an existing cron located by `taskUid`. Only fields you pass in
  * `patch` are mutated. `enable` flips resume/pause; omit to leave alone.
+ */
+/**
+ * Документирует функцию `updateHeartbeatJob`: выполняет операцию, обозначенную её именем.
+ * @param taskUid Параметр функции.
+ * @param patch Параметр функции.
+ * @param userSession Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `updateHeartbeatJob` выполняет операцию, определяемую её назначением.
+ * @param taskUid Входное значение функции.
+ * @param patch Входное значение функции.
+ * @param userSession Входное значение функции.
+ * @returns Результат выполнения функции.
  */
 export async function updateHeartbeatJob(
   taskUid: string,
@@ -183,6 +218,16 @@ export async function updateHeartbeatJob(
 }
 
 /** Delete a cron located by `taskUid`. Idempotent on caller side. */
+/**
+ * Функция `deleteHeartbeatJob` выполняет указанную операцию.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `deleteHeartbeatJob` выполняет операцию, определяемую её назначением.
+ * @param taskUid Входное значение функции.
+ * @param userSession Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function deleteHeartbeatJob(
   taskUid: string,
   userSession: string
@@ -197,6 +242,18 @@ export async function deleteHeartbeatJob(
  * `actorUserId` in the response echoes whose cron list you got back. End-users
  * cannot list other users' crons via this SDK; cross-user inspection is
  * owner-only via the sandbox CLI (`manus-heartbeat list --user-id <uid>`).
+ */
+/**
+ * Документирует функцию `listHeartbeatJobs`: выполняет операцию, обозначенную её именем.
+ * @param userSession Параметр функции.
+ * @param pagination Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `listHeartbeatJobs` выполняет операцию, определяемую её назначением.
+ * @param userSession Входное значение функции.
+ * @param pagination Входное значение функции.
+ * @returns Результат выполнения функции.
  */
 export async function listHeartbeatJobs(
   userSession: string,

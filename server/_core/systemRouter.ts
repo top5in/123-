@@ -1,7 +1,11 @@
+// Описывает системные tRPC-маршруты проверки состояния и отправки уведомления владельцу.
 import { z } from "zod";
 import { notifyOwner } from "./notification";
 import { adminProcedure, publicProcedure, router } from "./trpc";
 
+/**
+ * Публичная константа `systemRouter` предоставляет общее значение конфигурации или данных.
+ */
 export const systemRouter = router({
   health: publicProcedure
     .input(

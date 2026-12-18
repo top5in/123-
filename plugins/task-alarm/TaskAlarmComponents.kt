@@ -10,7 +10,9 @@ import android.os.IBinder
 import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 
+/** Принимает сигнал запланированного напоминания и запускает сервис звукового будильника. */
 class TaskAlarmReceiver : BroadcastReceiver() {
+  /** Передаёт идентификатор и заголовок напоминания сервису, используя подходящий способ запуска для версии Android. */
   override fun onReceive(context: Context, intent: Intent) {
     val service = Intent(context, AlarmSoundService::class.java).putExtra("id", intent.getStringExtra("id")).putExtra("title", intent.getStringExtra("title"))
     try {
@@ -19,21 +21,26 @@ class TaskAlarmReceiver : BroadcastReceiver() {
   }
 }
 
+/** Останавливает сервис будильника и удаляет его уведомление по нажатию кнопки «Стоп». */
 class AlarmStopReceiver : BroadcastReceiver() {
+  /** Завершает воспроизведение будильника и убирает активное уведомление. */
   override fun onReceive(context: Context, intent: Intent) {
     context.stopService(Intent(context, AlarmSoundService::class.java))
     (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(7201)
   }
 }
 
+/** Воспроизводит сигнал будильника в foreground-сервисе, пока пользователь его не остановит. */
 class AlarmSoundService : Service() {
   private var player: MediaPlayer? = null
   private var wakeLock: PowerManager.WakeLock? = null
+  /** Получает частичный wake lock, чтобы устройство не приостановило работу будильника. */
   override fun onCreate() {
     super.onCreate()
     val pm = getSystemService(POWER_SERVICE) as PowerManager
     wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "$packageName:TaskAlarm").apply { setReferenceCounted(false); acquire(10 * 60 * 1000L) }
   }
+  /** Показывает постоянное уведомление и запускает циклическое воспроизведение сигнала; возвращает режим без перезапуска сервиса. */
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     val title = intent?.getStringExtra("title")?.take(180)?.ifBlank { "Напоминание" } ?: "Напоминание"
     val id = intent?.getStringExtra("id") ?: ""
@@ -60,6 +67,7 @@ class AlarmSoundService : Service() {
     } catch (_: Exception) { stopSelf() }
     return START_NOT_STICKY
   }
+  /** Останавливает и освобождает медиаплеер и wake lock при завершении сервиса. */
   override fun onDestroy() {
     try { player?.stop() } catch (_: Exception) {}
     try { player?.release() } catch (_: Exception) {}
@@ -68,6 +76,7 @@ class AlarmSoundService : Service() {
     wakeLock = null
     super.onDestroy()
   }
+  /** Не предоставляет привязку: сервис используется только для запуска будильника. */
   override fun onBind(intent: Intent?): IBinder? = null
   companion object { private const val CHANNEL = "task-alarm-active" }
 }

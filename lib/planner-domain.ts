@@ -6,6 +6,7 @@ import {
   removeTaskById,
 } from "./planner";
 
+/** Сохранённая задача ежедневника с датой, временем, статусом и настройкой напоминания. */
 export type PlannerTask = {
   id: string;
   title: string;
@@ -16,11 +17,13 @@ export type PlannerTask = {
   notificationId?: string;
 };
 
+/** Минимальный асинхронный интерфейс хранилища, совместимый с AsyncStorage. */
 export type TaskStorage = {
   getItem(key: string): Promise<string | null>;
   setItem(key: string, value: string): Promise<void>;
 };
 
+/** Черновые данные задачи до проверки и сохранения. */
 export type TaskDraft = {
   title: string;
   date: string;
@@ -28,8 +31,15 @@ export type TaskDraft = {
   reminder: boolean;
 };
 
+/** Возможные причины отклонения черновика задачи. */
 export type TaskValidationError = "empty-title" | "invalid-time" | "past-time";
 
+/** Проверяет черновик задачи; возвращает причину ошибки или `undefined`, если он допустим.
+ * @param title Название задачи.
+ * @param time Время в формате ЧЧ:ММ.
+ * @param date Дата задачи.
+ * @param now Текущий момент для проверки времени.
+ */
 export function validateTaskDraft(
   title: string,
   time: string,
@@ -42,6 +52,11 @@ export function validateTaskDraft(
   return undefined;
 }
 
+/** Создаёт новую запись задачи из черновика и идентификатора.
+ * @param draft Данные черновика.
+ * @param id Идентификатор новой задачи.
+ * @returns Новая задача с начальным статусом «не выполнена».
+ */
 export function createTaskRecord(draft: TaskDraft, id: string): PlannerTask {
   return {
     id,
@@ -53,6 +68,12 @@ export function createTaskRecord(draft: TaskDraft, id: string): PlannerTask {
   };
 }
 
+/** Добавляет задачу или заменяет редактируемую, сохраняя её статус выполнения.
+ * @param tasks Текущий список задач.
+ * @param task Данные задачи для добавления или обновления.
+ * @param editingId Идентификатор обновляемой задачи; без него задача добавляется.
+ * @returns Обновлённый список задач.
+ */
 export function upsertTask(
   tasks: PlannerTask[],
   task: PlannerTask,
@@ -64,6 +85,11 @@ export function upsertTask(
   );
 }
 
+/** Переключает выполнение задачи и сообщает, нужно ли отменить её напоминание.
+ * @param tasks Список задач.
+ * @param id Идентификатор задачи.
+ * @returns Новый список и идентификатор отменяемого напоминания, если задача отмечена выполненной.
+ */
 export function toggleTaskCompletion(tasks: PlannerTask[], id: string) {
   const task = tasks.find((item) => item.id === id);
   if (!task) return { tasks: [...tasks], cancelledReminderId: undefined };
@@ -74,10 +100,19 @@ export function toggleTaskCompletion(tasks: PlannerTask[], id: string) {
   };
 }
 
+/** Удаляет задачу по идентификатору.
+ * @param tasks Список задач.
+ * @param id Идентификатор удаляемой задачи.
+ * @returns Список без указанной задачи.
+ */
 export function deleteTask(tasks: PlannerTask[], id: string): PlannerTask[] {
   return removeTaskById(tasks, id);
 }
 
+/** Переносит задачу на следующий день, сбрасывая статус и идентификатор напоминания.
+ * @param task Переносимая задача.
+ * @returns Копия задачи с новой датой.
+ */
 export function moveTaskOneDayForward(task: PlannerTask): PlannerTask {
   const tomorrow = parseDateKey(task.date);
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -89,16 +124,31 @@ export function moveTaskOneDayForward(task: PlannerTask): PlannerTask {
   };
 }
 
+/** Выбирает задачи на дату и сортирует их по времени.
+ * @param tasks Полный список задач.
+ * @param date Дата для отбора.
+ * @returns Отсортированные по времени задачи.
+ */
 export function getTasksForDate(tasks: PlannerTask[], date: string): PlannerTask[] {
   return tasks
     .filter((task) => task.date === date)
     .sort((a, b) => a.time.localeCompare(b.time));
 }
 
+/** Проверяет, есть ли на указанную дату невыполненные задачи.
+ * @param tasks Список задач.
+ * @param date Проверяемая дата.
+ * @returns `true`, если найдена хотя бы одна открытая задача.
+ */
 export function hasOpenTasksOnDate(tasks: PlannerTask[], date: string): boolean {
   return tasks.some((task) => task.date === date && !task.done);
 }
 
+/** Отмечает просроченные задачи выполненными.
+ * @param tasks Список задач.
+ * @param now Текущий момент, относительно которого определяется просрочка.
+ * @returns Нормализованный список задач.
+ */
 export function normalizeExpiredTasks(tasks: PlannerTask[], now = new Date()): PlannerTask[] {
   return tasks.map((task) => ({
     ...task,
@@ -106,16 +156,29 @@ export function normalizeExpiredTasks(tasks: PlannerTask[], now = new Date()): P
   }));
 }
 
+/** Вычисляет видимый месяц после смещения и выбирает его первый день.
+ * @param currentMonth Текущий отображаемый месяц.
+ * @param delta Смещение в месяцах (обычно −1 или 1).
+ * @returns Новый видимый месяц и ключ выбранной даты.
+ */
 export function getMonthNavigation(currentMonth: Date, delta: number) {
   const nextMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1);
   return { visibleMonth: nextMonth, selectedDate: dateKey(nextMonth) };
 }
 
+/** Форматирует месяц и год по-русски с заглавной первой буквой.
+ * @param date Дата внутри форматируемого месяца.
+ * @returns Название месяца и год.
+ */
 export function formatMonth(date: Date): string {
   const label = date.toLocaleDateString("ru-RU", { month: "long", year: "numeric" });
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
+/** Форматирует ключ даты как русское название дня недели и число.
+ * @param key Ключ даты, разбираемый `parseDateKey`.
+ * @returns Локализованное название выбранной даты.
+ */
 export function formatSelectedDate(key: string): string {
   const label = parseDateKey(key).toLocaleDateString("ru-RU", {
     weekday: "long",
@@ -125,6 +188,10 @@ export function formatSelectedDate(key: string): string {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
+/** Подбирает русскую форму слова «дело» для количества.
+ * @param count Количество задач.
+ * @returns Количество с корректной формой существительного.
+ */
 export function formatTaskCount(count: number): string {
   const lastTwo = count % 100;
   const last = count % 10;
@@ -134,6 +201,11 @@ export function formatTaskCount(count: number): string {
   return `${count} дел`;
 }
 
+/** Нормализует минуты и собирает время из значений колесного ввода.
+ * @param hour Час от 0 до 23.
+ * @param rawMinutes Введённые минуты; посторонние символы удаляются.
+ * @returns Время ЧЧ:ММ либо `undefined`, если значения недопустимы.
+ */
 export function prepareWheelTime(hour: number, rawMinutes: string): string | undefined {
   const minutes = rawMinutes.replace(/\D/g, "").slice(0, 2).padStart(2, "0");
   if (!Number.isInteger(hour) || hour < 0 || hour > 23) return undefined;
@@ -141,10 +213,21 @@ export function prepareWheelTime(hour: number, rawMinutes: string): string | und
   return `${String(hour).padStart(2, "0")}:${minutes}`;
 }
 
+/** Сохраняет список задач в хранилище в формате JSON.
+ * @param storage Совместимое асинхронное хранилище.
+ * @param key Ключ записи.
+ * @param tasks Список для сохранения.
+ */
 export async function saveTasks(storage: TaskStorage, key: string, tasks: PlannerTask[]): Promise<void> {
   await storage.setItem(key, JSON.stringify(tasks));
 }
 
+/** Загружает задачи, нормализует просроченные записи и сохраняет исправления.
+ * @param storage Совместимое асинхронное хранилище.
+ * @param key Ключ записи.
+ * @param now Текущий момент для нормализации.
+ * @returns Список задач или `undefined`, если запись отсутствует либо не читается.
+ */
 export async function restoreTasks(
   storage: TaskStorage,
   key: string,

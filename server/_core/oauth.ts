@@ -61,6 +61,16 @@ function buildUserResponse(
   };
 }
 
+/**
+ * Документирует функцию `registerOAuthRoutes`: выполняет операцию, обозначенную её именем.
+ * @param app Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `registerOAuthRoutes` выполняет операцию, определяемую её назначением.
+ * @param app Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export function registerOAuthRoutes(app: Express) {
   app.get("/api/oauth/callback", async (req: Request, res: Response) => {
     const code = getQueryParam(req, "code");

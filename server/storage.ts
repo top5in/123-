@@ -28,6 +28,20 @@ function appendHashSuffix(relKey: string): string {
   return `${relKey.slice(0, lastDot)}_${hash}${relKey.slice(lastDot)}`;
 }
 
+/**
+ * Документирует функцию `storagePut`: выполняет операцию, обозначенную её именем.
+ * @param relKey Параметр функции.
+ * @param data Параметр функции.
+ * @param contentType Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `storagePut` выполняет операцию, определяемую её назначением.
+ * @param relKey Входное значение функции.
+ * @param data Входное значение функции.
+ * @param contentType Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function storagePut(
   relKey: string,
   data: Buffer | Uint8Array | string,
@@ -71,11 +85,31 @@ export async function storagePut(
   return { key, url: `/manus-storage/${key}` };
 }
 
+/**
+ * Документирует функцию `storageGet`: выполняет операцию, обозначенную её именем.
+ * @param relKey Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `storageGet` выполняет операцию, определяемую её назначением.
+ * @param relKey Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function storageGet(relKey: string): Promise<{ key: string; url: string }> {
   const key = normalizeKey(relKey);
   return { key, url: `/manus-storage/${key}` };
 }
 
+/**
+ * Документирует функцию `storageGetSignedUrl`: выполняет операцию, обозначенную её именем.
+ * @param relKey Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `storageGetSignedUrl` выполняет операцию, определяемую её назначением.
+ * @param relKey Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function storageGetSignedUrl(relKey: string): Promise<string> {
   const { forgeUrl, forgeKey } = getForgeConfig();
   const key = normalizeKey(relKey);

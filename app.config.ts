@@ -1,8 +1,13 @@
+/** Конфигурация Expo: идентификаторы приложения, платформы, плагины и параметры сборки. */
 import "./scripts/load-env.js";
 import type { ExpoConfig } from "expo/config";
 
 const bundleId = "space.manus.monthly.planner";
 
+/**
+ * Описывает конфигурацию Expo для сборки приложения на поддерживаемых платформах.
+ * Значение включает идентификаторы приложения, плагины и параметры целевых платформ.
+ */
 const config: ExpoConfig = {
   name: "Ежежедневник",
   slug: "ezhednevnik-bez-huyni",

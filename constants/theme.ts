@@ -1,12 +1,18 @@
 /**
- * Thin re-exports so consumers don't need to know about internal theme plumbing.
- * Full implementation lives in lib/_core/theme.ts.
+ * Переэкспортирует публичные типы и значения темы, скрывая внутреннее устройство реализации.
+ * Полная реализация находится в `lib/_core/theme.ts`.
  */
 export {
+  /** Палитры цветов приложения для поддерживаемых цветовых схем. */
   Colors,
+  /** Наборы шрифтов, используемые темой приложения. */
   Fonts,
+  /** Цветовые значения, сопоставленные с конкретной схемой. */
   SchemeColors,
+  /** Типизированные цветовые значения темы. */
   ThemeColors,
+  /** Допустимая цветовая схема приложения. */
   type ColorScheme,
+  /** Тип палитры цветов темы. */
   type ThemeColorPalette,
 } from "@/lib/_core/theme";

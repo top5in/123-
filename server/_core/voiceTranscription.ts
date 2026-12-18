@@ -27,6 +27,9 @@
  */
 import { ENV } from "./env";
 
+/**
+ * Тип `TranscribeOptions` задаёт форму и ограничения соответствующих данных.
+ */
 export type TranscribeOptions = {
   audioUrl: string; // URL to the audio file (e.g., S3 URL)
   language?: string; // Optional: specify language code (e.g., "en", "es", "zh")
@@ -34,6 +37,9 @@ export type TranscribeOptions = {
 };
 
 // Native Whisper API segment format
+/**
+ * Тип `WhisperSegment` задаёт форму и ограничения соответствующих данных.
+ */
 export type WhisperSegment = {
   id: number;
   seek: number;
@@ -48,6 +54,9 @@ export type WhisperSegment = {
 };
 
 // Native Whisper API response format
+/**
+ * Тип `WhisperResponse` задаёт форму и ограничения соответствующих данных.
+ */
 export type WhisperResponse = {
   task: "transcribe";
   language: string;
@@ -56,8 +65,14 @@ export type WhisperResponse = {
   segments: WhisperSegment[];
 };
 
+/**
+ * Тип `TranscriptionResponse` задаёт форму и ограничения соответствующих данных.
+ */
 export type TranscriptionResponse = WhisperResponse; // Return native Whisper API response directly
 
+/**
+ * Тип `TranscriptionError` задаёт форму и ограничения соответствующих данных.
+ */
 export type TranscriptionError = {
   error: string;
   code:
@@ -74,6 +89,16 @@ export type TranscriptionError = {
  *
  * @param options - Audio data and metadata
  * @returns Transcription result or error
+ */
+/**
+ * Документирует функцию `transcribeAudio`: выполняет операцию, обозначенную её именем.
+ * @param options Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `transcribeAudio` выполняет операцию, определяемую её назначением.
+ * @param options Входное значение функции.
+ * @returns Результат выполнения функции.
  */
 export async function transcribeAudio(
   options: TranscribeOptions,

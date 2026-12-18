@@ -1,3 +1,6 @@
+/**
+ * Модуль тестирования: проверяет поведение index и связанные сценарии.
+ */
 import "dotenv/config";
 import express from "express";
 import { createServer } from "http";

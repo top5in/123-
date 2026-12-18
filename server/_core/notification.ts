@@ -1,6 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { ENV } from "./env";
 
+/**
+ * Тип `NotificationPayload` задаёт форму и ограничения соответствующих данных.
+ */
 export type NotificationPayload = {
   title: string;
   content: string;
@@ -57,6 +60,16 @@ const validatePayload = (input: NotificationPayload): NotificationPayload => {
  * Returns `true` if the request was accepted, `false` when the upstream service
  * cannot be reached (callers can fall back to email/slack). Validation errors
  * bubble up as TRPC errors so callers can fix the payload.
+ */
+/**
+ * Документирует функцию `notifyOwner`: выполняет операцию, обозначенную её именем.
+ * @param payload Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `notifyOwner` выполняет операцию, определяемую её назначением.
+ * @param payload Входное значение функции.
+ * @returns Результат выполнения функции.
  */
 export async function notifyOwner(payload: NotificationPayload): Promise<boolean> {
   const { title, content } = validatePayload(payload);

@@ -23,6 +23,9 @@ import { ENV } from "./env";
 const DEFAULT_IMAGE_MODEL = "MODEL_GPT_IMAGE_2";
 const DEFAULT_IMAGE_QUALITY = "medium";
 
+/**
+ * Тип `GenerateImageOptions` задаёт форму и ограничения соответствующих данных.
+ */
 export type GenerateImageOptions = {
   prompt: string;
   originalImages?: Array<{
@@ -36,10 +39,23 @@ export type GenerateImageOptions = {
   quality?: string;
 };
 
+/**
+ * Тип `GenerateImageResponse` задаёт форму и ограничения соответствующих данных.
+ */
 export type GenerateImageResponse = {
   url?: string;
 };
 
+/**
+ * Документирует функцию `generateImage`: выполняет операцию, обозначенную её именем.
+ * @param options Параметр функции.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `generateImage` выполняет операцию, определяемую её назначением.
+ * @param options Входное значение функции.
+ * @returns Результат выполнения функции.
+ */
 export async function generateImage(options: GenerateImageOptions): Promise<GenerateImageResponse> {
   if (!ENV.forgeApiUrl) {
     throw new Error("BUILT_IN_FORGE_API_URL is not configured");
@@ -94,6 +110,9 @@ export async function generateImage(options: GenerateImageOptions): Promise<Gene
   };
 }
 
+/**
+ * Тип `ImageModelInfo` задаёт форму и ограничения соответствующих данных.
+ */
 export type ImageModelInfo = {
   /** Forge model enum, e.g. "MODEL_GPT_IMAGE_2". Pass into generateImage({ model }). */
   model?: string;
@@ -101,6 +120,9 @@ export type ImageModelInfo = {
   id?: string;
 };
 
+/**
+ * Тип `ListImageModelsResponse` задаёт форму и ограничения соответствующих данных.
+ */
 export type ListImageModelsResponse = {
   models: ImageModelInfo[];
 };
@@ -108,6 +130,14 @@ export type ListImageModelsResponse = {
 /**
  * List the image models the internal ImageService currently supports.
  * Feed a returned `model` value into generateImage({ model }).
+ */
+/**
+ * Документирует функцию `listImageModels`: выполняет операцию, обозначенную её именем.
+ * @returns Результат выполнения функции.
+ */
+/**
+ * Функция `listImageModels` выполняет операцию, определяемую её назначением.
+ * @returns Результат выполнения функции.
  */
 export async function listImageModels(): Promise<ListImageModelsResponse> {
   if (!ENV.forgeApiUrl) {

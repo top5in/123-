@@ -3,6 +3,11 @@ import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
+/**
+ * Настраивает раскладку вкладок приложения и их оформление.
+ * Использует системные безопасные отступы, чтобы панель вкладок не перекрывалась интерфейсом устройства.
+ * @returns Навигацию вкладок с экраном месяца.
+ */
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const colors = {

@@ -2,6 +2,9 @@ import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
 import { SESSION_TOKEN_KEY, USER_INFO_KEY } from "@/constants/oauth";
 
+/**
+ * Сведения о пользователе, сохранённые в приложении.
+ */
 export type User = {
   id: number;
   openId: string;
@@ -11,6 +14,10 @@ export type User = {
   lastSignedIn: Date;
 };
 
+/**
+ * Получает токен сессии из защищённого хранилища; в браузере возвращает `null`.
+ * @returns Токен или `null`, если он отсутствует либо недоступен.
+ */
 export async function getSessionToken(): Promise<string | null> {
   try {
     // Web platform uses cookie-based auth, no manual token management needed
@@ -33,6 +40,10 @@ export async function getSessionToken(): Promise<string | null> {
   }
 }
 
+/**
+ * Сохраняет токен сессии в защищённом хранилище на нативной платформе.
+ * @param token Токен сессии для сохранения.
+ */
 export async function setSessionToken(token: string): Promise<void> {
   try {
     // Web platform uses cookie-based auth, no manual token management needed
@@ -51,6 +62,9 @@ export async function setSessionToken(token: string): Promise<void> {
   }
 }
 
+/**
+ * Удаляет сохранённый токен сессии на нативной платформе.
+ */
 export async function removeSessionToken(): Promise<void> {
   try {
     // Web platform uses cookie-based auth, logout is handled by server clearing cookie
@@ -68,6 +82,10 @@ export async function removeSessionToken(): Promise<void> {
   }
 }
 
+/**
+ * Загружает сохранённые сведения о пользователе.
+ * @returns Данные пользователя или `null`, если запись отсутствует либо недоступна.
+ */
 export async function getUserInfo(): Promise<User | null> {
   try {
     console.log("[Auth] Getting user info...");
@@ -94,6 +112,10 @@ export async function getUserInfo(): Promise<User | null> {
   }
 }
 
+/**
+ * Сохраняет сведения о пользователе в хранилище текущей платформы.
+ * @param user Данные пользователя для сохранения.
+ */
 export async function setUserInfo(user: User): Promise<void> {
   try {
     console.log("[Auth] Setting user info...", user);
@@ -113,6 +135,10 @@ export async function setUserInfo(user: User): Promise<void> {
   }
 }
 
+/**
+ * Удаляет сохранённые сведения о пользователе из хранилища текущей платформы.
+
+ * @returns Результат выполнения функции. */
 export async function clearUserInfo(): Promise<void> {
   try {
     if (Platform.OS === "web") {

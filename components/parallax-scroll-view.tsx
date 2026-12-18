@@ -12,20 +12,23 @@ import { useColors } from "@/hooks/use-colors";
 
 const HEADER_HEIGHT = 250;
 
-type Props = PropsWithChildren<{
+/** Свойства прокручиваемой области с параллакс-заголовком. */
+export type ParallaxScrollViewProps = PropsWithChildren<{
+  /** Изображение или другое содержимое заголовка. */
   headerImage: ReactElement;
+  /** Необязательный цвет фона заголовка. */
   headerBackgroundColor?: string;
 }>;
 
 /**
- * A scroll view with parallax header effect.
- * Note: Animated components require style objects for dynamic animations.
+ * Отображает прокручиваемую область с параллакс-эффектом заголовка.
+ * @returns Анимированное представление с заголовком и основным содержимым.
  */
 export default function ParallaxScrollView({
   children,
   headerImage,
   headerBackgroundColor,
-}: Props) {
+}: ParallaxScrollViewProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const scrollRef = useAnimatedRef<Animated.ScrollView>();

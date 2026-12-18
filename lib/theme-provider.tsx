@@ -4,17 +4,23 @@ import { colorScheme as nativewindColorScheme, vars } from "nativewind";
 
 import { SchemeColors, type ColorScheme } from "@/constants/theme";
 
-type ThemeContextValue = {
+/** Значение контекста темы: выбранная схема и функция её изменения. */
+export type ThemeContextValue = {
   colorScheme: ColorScheme;
   setColorScheme: (scheme: ColorScheme) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+/**
+ * Предоставляет дочерним компонентам текущую цветовую тему и способ её смены.
+ * `children` — React-элементы, отображаемые внутри провайдера.
+ */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useSystemColorScheme() ?? "light";
   const [colorScheme, setColorSchemeState] = useState<ColorScheme>(systemScheme);
 
+  /** Применяет палитру к NativeWind, системной теме и CSS-переменным в браузере. */
   const applyScheme = useCallback((scheme: ColorScheme) => {
     nativewindColorScheme.set(scheme);
     Appearance.setColorScheme?.(scheme);
@@ -29,6 +35,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  /** Обновляет состояние темы и применяет выбранную цветовую схему. */
   const setColorScheme = useCallback((scheme: ColorScheme) => {
     setColorSchemeState(scheme);
     applyScheme(scheme);
@@ -70,6 +77,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Возвращает текущую тему и функцию её изменения из `ThemeProvider`.
+ * @returns Результат выполнения функции. */
 export function useThemeContext(): ThemeContextValue {
   const ctx = useContext(ThemeContext);
   if (!ctx) {

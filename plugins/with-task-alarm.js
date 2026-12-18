@@ -4,6 +4,11 @@ const { withAndroidManifest, withMainApplication } = require('@expo/config-plugi
 
 const sourceDir = path.join(__dirname, 'task-alarm');
 const javaDir = path.join('app', 'src', 'main', 'java', 'space', 'manus', 'monthly', 'planner');
+/**
+ * Подключает Android-компоненты и нативный пакет будильника к Expo-конфигурации.
+ * @param {import('@expo/config-plugins').ExpoConfig} config Исходная конфигурация Expo.
+ * @returns {import('@expo/config-plugins').ExpoConfig} Обновлённая конфигурация Expo.
+ */
 function withTaskAlarm(config) {
   config = withAndroidManifest(config, (config) => {
     const manifest = config.modResults.manifest;
@@ -15,6 +20,7 @@ function withTaskAlarm(config) {
     const app = manifest.application[0];
     app.receiver = app.receiver || [];
     app.service = app.service || [];
+    /** Добавляет компонент манифеста, только если компонент с таким именем ещё не зарегистрирован. */
     const addComponent = (list, name, attrs) => {
       if (!list.some(x => x.$['android:name'] === name)) list.push({ $: { 'android:name': name, ...attrs } });
     };
