@@ -1,4 +1,4 @@
-name: Deploy generated code documentation
+name: Build and deploy Sphinx documentation
 
 on:
   push:
@@ -13,6 +13,7 @@ on:
       - "package.json"
       - "package-lock.json"
       - "scripts/build-docs.mjs"
+      - "scripts/generate-api-rst.mjs"
       - ".github/workflows/deploy-docs.yml"
   workflow_dispatch:
 
@@ -45,10 +46,10 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Install Sphinx for the supplementary guide
+      - name: Install Sphinx
         run: python -m pip install -r docs/requirements.txt
 
-      - name: Build TypeDoc homepage from source comments and Sphinx guide
+      - name: Extract TSDoc comments and build the Sphinx site
         run: npm run docs:site -- _site
 
       - name: Upload Pages artifact
